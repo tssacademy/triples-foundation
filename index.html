@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triple S Foundation — เทรดให้รอด อย่างยั่งยืน</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Sarabun:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D1B2A;
+  --navy-light: #1A2E42;
+  --gold: #D4A842;
+  --gold-light: #F0C85A;
+  --gold-dim: #A07830;
+  --green: #2E7D52;
+  --red: #C0392B;
+  --cream: #FDFAF4;
+  --gray: #7F8C8D;
+  --white: #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,66,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(46,125,82,0.08) 0%, transparent 60%);
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(212,168,66,0.15);
+  border: 1px solid rgba(212,168,66,0.4);
+  color: var(--gold);
+  font-family: 'Kanit', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  animation: fadeDown 0.8s ease both;
+}
+
+.hero-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: clamp(36px, 8vw, 72px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  animation: fadeDown 0.8s 0.1s ease both;
+}
+
+.hero-title span {
+  color: var(--gold);
+  position: relative;
+}
+
+.hero-subtitle {
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 48px;
+  line-height: 1.7;
+  max-width: 560px;
+  animation: fadeDown 0.8s 0.2s ease both;
+}
+
+.hero-stat-row {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-bottom: 52px;
+  animation: fadeDown 0.8s 0.3s ease both;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-family: 'Kanit', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.05em;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: 'Kanit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 18px 48px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  animation: fadeDown 0.8s 0.4s ease both;
+  box-shadow: 0 0 40px rgba(212,168,66,0.3);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 0 60px rgba(212,168,66,0.5);
+}
+
+.hero-note {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 16px;
+  animation: fadeDown 0.8s 0.5s ease both;
+}
+
+.scroll-line {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.4;
+  animation: bounce 2s infinite;
+}
+
+.scroll-line span {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+/* ── PAIN ── */
+.pain {
+  padding: 100px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'Kanit', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 48px;
+}
+
+.pain-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pain-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.2);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.pain-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pain-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.85);
+}
+
+.pain-text strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* ── SOLUTION ── */
+.solution {
+  padding: 100px 24px;
+  background: rgba(212,168,66,0.03);
+  border-top: 1px solid rgba(212,168,66,0.1);
+  border-bottom: 1px solid rgba(212,168,66,0.1);
+}
+
+.solution-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.framework {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.framework-card {
+  background: var(--navy-light);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.3s ease;
+}
+
+.framework-card:hover {
+  transform: translateY(-4px);
+}
+
+.framework-letter {
+  font-family: 'Kanit', sans-serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.framework-word {
+  font-family: 'Kanit', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.framework-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+}
+
+/* ── WHAT YOU GET ── */
+.get {
+  padding: 100px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.get-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.get-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--navy-light);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.get-emoji {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.get-text h4 {
+  font-family: 'Kanit', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.get-text p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.5;
+}
+
+/* ── FOR WHO ── */
+.forwho {
+  padding: 100px 24px;
+  background: rgba(46,125,82,0.04);
+  border-top: 1px solid rgba(46,125,82,0.15);
+  border-bottom: 1px solid rgba(46,125,82,0.15);
+}
+
+.forwho-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.forwho-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.forwho-col h3 {
+  font-family: 'Kanit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.forwho-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.forwho-col ul li {
+  font-size: 15px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+  padding-left: 4px;
+}
+
+.yes-col h3 { color: var(--green); }
+.no-col h3 { color: var(--red); }
+
+/* ── PRICING ── */
+.pricing {
+  padding: 100px 24px;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.price-card {
+  background: var(--navy-light);
+  border: 2px solid var(--gold);
+  border-radius: 28px;
+  padding: 48px 40px;
+  margin-top: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.price-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.price-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: 'Kanit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.price-name {
+  font-family: 'Kanit', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.price-amount {
+  font-family: 'Kanit', sans-serif;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.price-unit {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 32px;
+}
+
+.price-list {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.price-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: rgba(255,255,255,0.85);
+}
+
+.price-list li::before {
+  content: '✓';
+  color: var(--gold);
+  font-family: 'Kanit', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.btn-buy {
+  display: block;
+  width: 100%;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: 'Kanit', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 20px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(212,168,66,0.35);
+}
+
+.btn-buy:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(212,168,66,0.5);
+}
+
+.price-note {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 16px;
+}
+
+/* ── QR SECTION ── */
+.qr-section {
+  padding: 60px 24px;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.qr-box {
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 40px;
+  color: var(--navy);
+}
+
+.qr-box h3 {
+  font-family: 'Kanit', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+
+.qr-box p {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+.qr-placeholder {
+  width: 200px;
+  height: 200px;
+  background: var(--navy);
+  border-radius: 16px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qr-placeholder span {
+  color: var(--gold);
+  font-family: 'Kanit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.qr-step {
+  font-size: 14px;
+  color: var(--navy);
+  line-height: 1.8;
+}
+
+.qr-step strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ── FAQ ── */
+.faq {
+  padding: 100px 24px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.faq-list {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background: var(--navy-light);
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: rgba(212,168,66,0.3);
+}
+
+.faq-q {
+  font-family: 'Kanit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.faq-q::before {
+  content: 'Q.';
+  flex-shrink: 0;
+}
+
+.faq-a {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  padding-left: 28px;
+}
+
+/* ── CTA FINAL ── */
+.cta-final {
+  padding: 120px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(212,168,66,0.08) 0%, transparent 70%);
+}
+
+.cta-final h2 {
+  font-family: 'Kanit', sans-serif;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.cta-final p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .framework { grid-template-columns: 1fr; }
+  .get-grid  { grid-template-columns: 1fr; }
+  .forwho-cols { grid-template-columns: 1fr; }
+  .price-card { padding: 36px 24px; }
+  .price-amount { font-size: 52px; }
+  .hero-stat-row { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Triple S Foundation</div>
+  <h1 class="hero-title">เทรดให้<span>รอด</span><br>อย่างยั่งยืน</h1>
+  <p class="hero-subtitle">ระบบเทรดที่จับต้องได้จริง สำหรับคนที่อยากมีวินัย มีระบบ และเทรดได้อย่างมั่นใจทุกวัน</p>
+  <div class="hero-stat-row">
+    <div class="hero-stat">
+      <span class="hero-stat-num">1,290</span>
+      <span class="hero-stat-label">บาท จ่ายครั้งเดียว</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5</span>
+      <span class="hero-stat-label">เครื่องมือพร้อมใช้</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">∞</span>
+      <span class="hero-stat-label">ดูได้ตลอดชีพ</span>
+    </div>
+  </div>
+  <a href="#pricing" class="btn-primary">รับ Triple S Foundation เลย</a>
+  <p class="hero-note">ราคาค่าชานม — ได้ระบบที่ใช้ได้จริง</p>
+  <div class="scroll-line"><span></span></div>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <p class="section-label reveal">ปัญหาที่คุณอาจเจออยู่</p>
+  <h2 class="section-title reveal">นักเทรดส่วนใหญ่ไม่ได้เจ๊ง<br>เพราะอ่านกราฟไม่เป็น</h2>
+  <div class="pain-list">
+    <div class="pain-item reveal">
+      <span class="pain-icon">😰</span>
+      <p class="pain-text"><strong>กดออเดอร์แบบเดาสุ่ม</strong> — ไม่มีระบบชัดเจน เปิดตามอารมณ์ ตามคนอื่น หรือตามกลุ่มสัญญาณ</p>
+    </div>
+    <div class="pain-item reveal">
+      <span class="pain-icon">💸</span>
+      <p class="pain-text"><strong>ไม่รู้จะ Stop Loss ตรงไหน</strong> — ตั้งไว้แบบกะๆ หรือไม่ตั้งเลย แล้วก็โดนตัดขาดทุนเกินที่รับได้</p>
+    </div>
+    <div class="pain-item reveal">
+      <span class="pain-icon">🎲</span>
+      <p class="pain-text"><strong>เทรดด้วยอารมณ์</strong> — ชนะแล้วโลภ แพ้แล้วแค้น พยายามแก้ตัวจนพอร์ตพัง</p>
+    </div>
+    <div class="pain-item reveal">
+      <span class="pain-icon">🔄</span>
+      <p class="pain-text"><strong>เรียนมาเยอะแต่ยังไม่ได้ผล</strong> — ดูยูทูบ ดูคลิปมาเป็นร้อยชั่วโมง แต่พอเทรดจริงยังสับสน</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="solution-inner">
+    <p class="section-label reveal">แนวคิด Triple S</p>
+    <h2 class="section-title reveal">ระบบที่ทำให้<br><span style="color:var(--gold)">เทรดได้จริงทุกวัน</span></h2>
+    <div class="framework">
+      <div class="framework-card reveal">
+        <div class="framework-letter">S</div>
+        <div class="framework-word">Structure</div>
+        <p class="framework-desc">อ่านตลาดให้ถูกทิศ รู้ว่าควรเปิดหรือรอ ไม่เดาสุ่ม</p>
+      </div>
+      <div class="framework-card reveal">
+        <div class="framework-letter">S</div>
+        <div class="framework-word">Safe</div>
+        <p class="framework-desc">ควบคุมความเสี่ยงก่อนกดทุกครั้ง ไม่ให้พอร์ตพังจากออเดอร์เดียว</p>
+      </div>
+      <div class="framework-card reveal">
+        <div class="framework-letter">S</div>
+        <div class="framework-word">Sustainable</div>
+        <p class="framework-desc">ทำซ้ำได้ทุกวัน ไม่ขึ้นกับดวง สร้างวินัยที่ยั่งยืนจริง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="get">
+  <p class="section-label reveal">สิ่งที่ได้รับ</p>
+  <h2 class="section-title reveal">ครบในกล่องเดียว<br>จ่ายครั้งเดียวได้ตลอด</h2>
+  <div class="get-grid">
+    <div class="get-item reveal">
+      <span class="get-emoji">📋</span>
+      <div class="get-text">
+        <h4>Checklist ก่อนกดออเดอร์</h4>
+        <p>7 ด่านที่ต้องผ่านก่อนกดทุกครั้ง ป้องกันความผิดพลาด</p>
+      </div>
+    </div>
+    <div class="get-item reveal">
+      <span class="get-emoji">📊</span>
+      <div class="get-text">
+        <h4>Excel คำนวณ Lot Size</h4>
+        <p>กรอก 3 ตัวเลข ได้ Lot ที่ถูกต้องทันที รองรับ Forex + Crypto</p>
+      </div>
+    </div>
+    <div class="get-item reveal">
+      <span class="get-emoji">🌲</span>
+      <div class="get-text">
+        <h4>Decision Tree สัญญาณขัดแย้ง</h4>
+        <p>เมื่อ TF ขัดแย้งกัน ให้ทำตาม Flow นี้ ตัดสินใจได้ทันที</p>
+      </div>
+    </div>
+    <div class="get-item reveal">
+      <span class="get-emoji">🧠</span>
+      <div class="get-text">
+        <h4>Triple S Framework</h4>
+        <p>กรอบคิดครบ Structure + Safe + Sustainable</p>
+      </div>
+    </div>
+    <div class="get-item reveal">
+      <span class="get-emoji">📚</span>
+      <div class="get-text">
+        <h4>Mini Course (Self-Paced)</h4>
+        <p>ดูได้ตลอดชีพ ไม่มีหมดอายุ เรียนตามจังหวะตัวเอง</p>
+      </div>
+    </div>
+    <div class="get-item reveal">
+      <span class="get-emoji">🎁</span>
+      <div class="get-text">
+        <h4>Community Starter Pack</h4>
+        <p>เข้า Discord Community ได้ทันที มีเพื่อนร่วมทางที่เดินทางเดียวกัน</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="forwho">
+  <div class="forwho-inner">
+    <p class="section-label reveal">เหมาะกับใคร</p>
+    <h2 class="section-title reveal">Triple S Foundation<br>เหมาะและไม่เหมาะกับใคร</h2>
+    <div class="forwho-cols">
+      <div class="forwho-col yes-col reveal">
+        <h3>✅ เหมาะกับ</h3>
+        <ul>
+          <li>มือใหม่ที่อยากมีระบบก่อนเทรด</li>
+          <li>เทรดมาแล้วแต่ยังขาดทุนอยู่</li>
+          <li>อยากเทรดให้รอดแบบยั่งยืน</li>
+          <li>ต้องการวินัยและระบบที่ชัดเจน</li>
+          <li>อยากเทรดเป็นอาชีพระยะยาว</li>
+        </ul>
+      </div>
+      <div class="forwho-col no-col reveal">
+        <h3>❌ ไม่เหมาะกับ</h3>
+        <ul>
+          <li>อยากรวยเร็วภายใน 1 เดือน</li>
+          <li>ไม่พร้อมฝึกวินัยและระบบ</li>
+          <li>ต้องการสัญญาณให้กดตาม</li>
+          <li>ไม่ยอมรับความเสี่ยงของตลาด</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <p class="section-label reveal">ราคา</p>
+  <h2 class="section-title reveal">ลงทุนครั้งเดียว<br>ได้ระบบตลอดชีพ</h2>
+  <div class="price-card reveal">
+    <div class="price-tag">Triple S Foundation</div>
+    <h3 class="price-name">จ่ายครั้งเดียว ดูได้ตลอด</h3>
+    <div class="price-amount">1,290</div>
+    <p class="price-unit">บาท / ครั้งเดียว ไม่มีรายเดือน</p>
+    <ul class="price-list">
+      <li>Checklist ก่อนกดออเดอร์ (PDF)</li>
+      <li>Excel คำนวณ Lot Size อัตโนมัติ</li>
+      <li>Decision Tree สัญญาณขัดแย้ง</li>
+      <li>Triple S Framework ครบ 3 เสา</li>
+      <li>Mini Course ดูได้ตลอดชีพ</li>
+      <li>เข้า Discord Community ทันที</li>
+    </ul>
+<a href="https://lin.ee/ukhzx07" class="btn-buy">สมัครเลย — 1,290 บาท</a>
+    <p class="price-note">ราคาค่าชานม — ได้ระบบที่ใช้ได้จริง</p>
+  </div>
+</section>
+
+<!-- QR -->
+<section class="qr-section" id="qr">
+  <div class="qr-box reveal">
+    <h3>ชำระเงินผ่าน PromptPay</h3>
+    <p>สแกน QR แล้วกรอก 1,290 บาท</p>
+   <img src="qr.jpg" width="200" height="200" 
+style="border-radius:16px; display:block; margin: 0 auto 24px;" 
+alt="QR PromptPay">
+    <p class="qr-step">
+      <strong>1.</strong> สแกน QR → กรอก 1,290 บาท<br>
+      <strong>2.</strong> ส่งสลิปมาใน LINE OA<br>
+      <strong>3.</strong> รับลิงก์ Discord VIP ทันที 🚀
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <p class="section-label reveal">FAQ</p>
+  <h2 class="section-title reveal">คำถามที่พบบ่อย</h2>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <p class="faq-q">เริ่มต้นพอร์ตเท่าไหร่ดี?</p>
+      <p class="faq-a">แนะนำ 100-300 USD ครับ เพียงพอสำหรับฝึก Risk Management จริง โดยที่ความกดดันไม่สูงเกินไป</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">ไม่มีพื้นฐานเลย เรียนได้ไหม?</p>
+      <p class="faq-a">ได้ครับ คอร์สนี้ออกแบบมาสำหรับมือใหม่โดยเฉพาะ เริ่มจากพื้นฐานและมีเครื่องมือช่วยตลอด</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">รองรับ Forex และ Crypto ไหม?</p>
+      <p class="faq-a">รองรับทั้งคู่ครับ Excel Lot Size มีตาราง Pip Value สำหรับ XAUUSD, EURUSD, BTC, ETH และอื่นๆ</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">ต่างจากคอร์สอื่นยังไง?</p>
+      <p class="faq-a">ที่อื่นสอนให้รวย Triple S สอนให้รอดก่อน เน้นระบบที่ทำซ้ำได้จริงทุกวัน ไม่ใช่แค่ทฤษฎีครับ</p>
+    </div>
+    <div class="faq-item reveal">
+      <p class="faq-q">ซื้อแล้วเข้า Discord ได้เลยไหม?</p>
+      <p class="faq-a">ได้เลยครับ พอยืนยันการชำระเงิน จะได้รับลิงก์เข้า Discord VIP ทันทีใน LINE OA</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2 class="reveal">ตลาดเปิดทุกวัน<br><span style="color:var(--gold)">คุณพร้อมแล้วหรือยัง?</span></h2>
+  <p class="reveal">เริ่มเทรดด้วยระบบที่ถูกต้องตั้งแต่วันนี้</p>
+  <a href="#qr" class="btn-primary reveal">รับ Triple S Foundation — 1,290 บาท</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Triple S Community &nbsp;•&nbsp; Sustainable &amp; Safe &nbsp;•&nbsp; โดย พี่บีแบร์</p>
+  <p style="margin-top:8px">
+    <a href="https://discord.gg/xHAcXaVpZ" style="color:var(--gold); text-decoration:none;">Discord Community</a>
+  </p>
+</footer>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
