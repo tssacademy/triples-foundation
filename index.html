@@ -7,15 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Sarabun:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy: #0D1B2A;
-  --navy-light: #1A2E42;
-  --gold: #D4A842;
-  --gold-light: #F0C85A;
-  --gold-dim: #A07830;
+  --navy: #0D0F1A;
+  --navy-light: #13172A;
+  --gold: #C9A84C;
+  --gold-light: #E0BF6A;
+  --gold-dim: #8A6E2A;
   --green: #2E7D52;
   --red: #C0392B;
-  --cream: #FDFAF4;
-  --gray: #7F8C8D;
+  --cream: #1A1E35;
+  --gray: #6B7280;
   --white: #FFFFFF;
 }
 
@@ -48,8 +48,8 @@ body {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,168,66,0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(46,125,82,0.08) 0%, transparent 60%);
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(46,125,82,0.06) 0%, transparent 60%);
 }
 
 .hero-badge {
@@ -203,8 +203,8 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  background: rgba(192,57,43,0.08);
-  border: 1px solid rgba(192,57,43,0.2);
+  background: rgba(192,57,43,0.06);
+  border: 1px solid rgba(192,57,43,0.15);
   border-radius: 16px;
   padding: 20px 24px;
 }
@@ -229,9 +229,9 @@ body {
 /* ── SOLUTION ── */
 .solution {
   padding: 100px 24px;
-  background: rgba(212,168,66,0.03);
-  border-top: 1px solid rgba(212,168,66,0.1);
-  border-bottom: 1px solid rgba(212,168,66,0.1);
+  background: rgba(201,168,76,0.03);
+  border-top: 1px solid rgba(201,168,76,0.12);
+  border-bottom: 1px solid rgba(201,168,76,0.12);
 }
 
 .solution-inner {
@@ -327,8 +327,8 @@ body {
 .forwho {
   padding: 100px 24px;
   background: rgba(46,125,82,0.04);
-  border-top: 1px solid rgba(46,125,82,0.15);
-  border-bottom: 1px solid rgba(46,125,82,0.15);
+  border-top: 1px solid rgba(46,125,82,0.12);
+  border-bottom: 1px solid rgba(46,125,82,0.12);
 }
 
 .forwho-inner {
@@ -395,7 +395,6 @@ body {
   height: 3px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
-
 .price-tag {
   display: inline-block;
   background: var(--gold);
@@ -496,10 +495,11 @@ body {
 }
 
 .qr-box {
-  background: var(--cream);
+  background: var(--navy-light);
+  border: 1px solid rgba(201,168,76,0.25);
   border-radius: 24px;
   padding: 40px;
-  color: var(--navy);
+  color: var(--white);
 }
 
 .qr-box h3 {
@@ -507,19 +507,19 @@ body {
   font-size: 22px;
   font-weight: 700;
   margin-bottom: 8px;
-  color: var(--navy);
+  color: var(--gold);
 }
 
 .qr-box p {
   font-size: 14px;
-  color: var(--gray);
+  color: rgba(255,255,255,0.5);
   margin-bottom: 24px;
 }
 
 .qr-placeholder {
   width: 200px;
   height: 200px;
-  background: var(--navy);
+  background: rgba(255,255,255,0.05);
   border-radius: 16px;
   margin: 0 auto 24px;
   display: flex;
@@ -527,6 +527,7 @@ body {
   justify-content: center;
   flex-direction: column;
   gap: 8px;
+  border: 1px dashed rgba(201,168,76,0.3);
 }
 
 .qr-placeholder span {
@@ -538,12 +539,12 @@ body {
 
 .qr-step {
   font-size: 14px;
-  color: var(--navy);
+  color: rgba(255,255,255,0.7);
   line-height: 1.8;
 }
 
 .qr-step strong {
-  color: var(--navy);
+  color: var(--gold);
   font-weight: 600;
 }
 
@@ -859,6 +860,29 @@ alt="QR PromptPay">
       <strong>2.</strong> ส่งสลิปมาใน LINE OA<br>
       <strong>3.</strong> รับลิงก์ Discord VIP ทันที 🚀
     </p>
+
+    <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px;">
+      <a href="https://lin.ee/ukhzx07"
+         style="display:block; background:#06C755; color:#fff; font-family:'Kanit',sans-serif;
+                font-size:16px; font-weight:700; padding:16px 24px; border-radius:100px;
+                text-decoration:none; text-align:center; transition: all 0.3s ease;
+                box-shadow: 0 4px 20px rgba(6,199,85,0.35);"
+         onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 28px rgba(6,199,85,0.5)'"
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(6,199,85,0.35)'">
+        💬&nbsp; ส่งสลิปผ่าน LINE OA
+      </a>
+
+      <a href="https://discord.gg/w9ATcva8mm"
+         style="display:block; background:#5865F2; color:#fff; font-family:'Kanit',sans-serif;
+                font-size:16px; font-weight:700; padding:16px 24px; border-radius:100px;
+                text-decoration:none; text-align:center; transition: all 0.3s ease;
+                box-shadow: 0 4px 20px rgba(88,101,242,0.35);"
+         onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 28px rgba(88,101,242,0.5)'"
+         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(88,101,242,0.35)'">
+        🎮&nbsp; Join Discord Community
+      </a>
+    </div>
+
   </div>
 </section>
 
@@ -901,7 +925,7 @@ alt="QR PromptPay">
 <footer>
   <p>Triple S Community &nbsp;•&nbsp; Sustainable &amp; Safe &nbsp;•&nbsp; โดย พี่บีแบร์</p>
   <p style="margin-top:8px">
-    <a href="https://discord.gg/xHAcXaVpZ" style="color:var(--gold); text-decoration:none;">Discord Community</a>
+    <a href="https://discord.gg/w9ATcva8mm" style="color:var(--gold); text-decoration:none;">Discord Community</a>
   </p>
 </footer>
 
